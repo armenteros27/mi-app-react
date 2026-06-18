@@ -63,6 +63,7 @@
   place-content: center;
   place-items: center;
   flex-grow: 1;
+  background: rgb(147, 147, 214);
 
   @media (max-width: 1024px) {
     padding: 32px 20px 24px;
