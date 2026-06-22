@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { NotasProvider } from "./context/NotasContext";
+import { NotasProvider } from "./context/NotasProvider";
 import Layout from "./components/Layout";
-import Inicio from "./pages/inicio";
+import Inicio from "./pages/Inicio";
 import Notas from "./pages/Notas";
 import NuevaNota from "./pages/NuevaNota";
 import NoEncontrada from "./pages/NoEncontrada";

@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
-import { useNotas } from "../context/NotasContext";
-import useNotification from "../hooks/useNotification";
+import { useNotas } from '../hooks/useNotas';
+// import useNotification from "../hooks/useNotification";
 
 function Notas() {
+  // Hooks al inicio (siempre en el mismo orden)
   const { state, toggleFijada, cambiarFiltro, cambiarBusqueda } = useNotas();
+  const { mostrar } = useNotas();// ✅ Solo se usa en acciones, no en el renderizado
+
   const { notas, filtroCategoria, busqueda } = state;
 
   // Filtrar por búsqueda (título o contenido)
@@ -12,13 +15,13 @@ function Notas() {
       n.titulo.toLowerCase().includes(busqueda.toLowerCase()) ||
       n.contenido.toLowerCase().includes(busqueda.toLowerCase())
   );
+
   // Filtrar por categoría
-  const { mostrar } = useNotification();
   const notasFiltradas =
     filtroCategoria === "todas"
       ? filtradasPorTexto
       : filtradasPorTexto.filter((n) => n.categoria === filtroCategoria);
-      mostrar("Nota creada", "exito");
+
   // Ordenar: fijadas primero
   const notasOrdenadas = [...notasFiltradas].sort((a, b) => (b.fijada ? 1 : 0) - (a.fijada ? 1 : 0));
 
@@ -82,6 +85,8 @@ function Notas() {
                   e.preventDefault();
                   e.stopPropagation();
                   toggleFijada(nota.id);
+                  // Opcional: mostrar notificación al fijar/desfijar
+                  mostrar(nota.fijada ? "Nota desfijada" : "Nota fijada", "info");
                 }}
                 style={{ cursor: "pointer" }}
               >
@@ -95,4 +100,5 @@ function Notas() {
     </div>
   );
 }
+
 export default Notas;

@@ -1,11 +1,12 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { useNotas } from "../context/NotasContext";
-import useNotification from "../hooks/useNotification";
+import { useNotas } from '../hooks/useNotas';
+// import useNotification from "../hooks/useNotification";
 
 function DetalleNota() {
   const { id } = useParams();
   const { state, eliminarNota } = useNotas();
   const navigate = useNavigate();
+  const { mostrar } = useNotas(); // ✅ Mover aquí, antes de cualquier condición
   const nota = state.notas.find((n) => n.id === id);
 
   if (!nota) {
@@ -17,7 +18,6 @@ function DetalleNota() {
     );
   }
 
-  const { mostrar } = useNotification();
   const handleEliminar = () => {
     if (window.confirm("¿Eliminar esta nota?")) {
       eliminarNota(id);
@@ -47,4 +47,5 @@ function DetalleNota() {
     </div>
   );
 }
+
 export default DetalleNota;

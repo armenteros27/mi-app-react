@@ -1,13 +1,13 @@
 import { useNavigate } from "react-router-dom";
-import { useNotas } from "../context/NotasContext";
+import { useNotas } from "../hooks/useNotas"; // ✅ Correcto
 import FormularioNota from "../components/FormularioNota";
-import useNotification from "../hooks/useNotification";
+// import useNotification from "../hooks/useNotification";
 
 function NuevaNota() {
   const navigate = useNavigate();
   const { agregarNota } = useNotas();
 
-  const { mostrar } = useNotification();
+  const { mostrar } = useNotas();
   const handleGuardar = (datos) => {
     const nuevaNota = {
       id: Date.now().toString(),

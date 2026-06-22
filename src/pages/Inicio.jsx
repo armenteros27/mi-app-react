@@ -1,4 +1,4 @@
-import { useNotas } from "../context/NotasContext";
+import { useNotas } from '../hooks/useNotas';
 
 function Inicio() {
   const { state } = useNotas();
@@ -12,7 +12,7 @@ function Inicio() {
   };
   return (
     <div>
-      <h2>Bienvenido a MisNotas</h2>
+      <h2>Bienvenido a Mis Notas</h2>
       <p>Resumen rápido:</p>
       <ul>
         <li>Total de notas: {total}</li>
